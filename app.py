@@ -7,29 +7,50 @@ st.set_page_config(
     layout="wide"
 )
 
-# ---------- CUSTOM STYLING ----------
+
+# ---------- THEME-AWARE CUSTOM STYLING ----------
 st.markdown("""
 <style>
-.main {
-    background-color: #f7f9fc;
+
+/* Main application */
+[data-testid="stAppViewContainer"] {
+    background-color: var(--background-color);
+    color: var(--text-color);
 }
+
+/* Sidebar */
+[data-testid="stSidebar"] {
+    background-color: var(--secondary-background-color);
+}
+
+/* Sidebar text follows the selected theme */
+[data-testid="stSidebar"] * {
+    color: var(--text-color);
+}
+
+/* Dashboard metric cards */
+[data-testid="stMetric"] {
+    background-color: var(--secondary-background-color);
+    color: var(--text-color);
+    padding: 18px;
+    border-radius: 12px;
+    border: 1px solid var(--text-color);
+}
+
+/* Metric labels and values */
+[data-testid="stMetric"] label,
+[data-testid="stMetricValue"] {
+    color: var(--text-color) !important;
+}
+
+/* Page spacing */
 .block-container {
     padding-top: 2rem;
 }
-[data-testid="stSidebar"] {
-    background-color: #101827;
-}
-[data-testid="stSidebar"] * {
-    color: white !important;
-}
-div[data-testid="stMetric"] {
-    background: white;
-    padding: 18px;
-    border-radius: 12px;
-    border: 1px solid #e5e7eb;
-}
+
 </style>
 """, unsafe_allow_html=True)
+
 
 # ---------- SESSION DATA ----------
 if "resumes" not in st.session_state:
